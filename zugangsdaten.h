@@ -7,5 +7,5 @@
 // Diese Datei gehoert NICHT in dein Repository. Trag zugangsdaten.h in die
 // Datei .gitignore deines Repositorys ein, bevor du committest.
 
-const char* WLAN_NAME     = "FRITZ!Box 7530 PV";
-const char* WLAN_PASSWORT = "22679500035447440335";
+const char* WLAN_NAME     = "";
+const char* WLAN_PASSWORT = "";
