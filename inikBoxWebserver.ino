@@ -121,8 +121,36 @@ void sendeSeite() {
   seite += "<p>Luftfeuchte: " + String(feuchte, 1) + " %</p>";
   seite += "<p>Luftdruck: " + String(druck, 1) + " hPa</p>";
   seite += "<p>Aktuelle Nachricht: " + nachricht + "</p>";   
-  seite += "<p><a href='/weiter'>Weiter</a> | <a href='/start'>Start</a></p>";
+  seite += "<p><a href='/weiter'>Weiter</a> | <a href='/start'>Start</a> | <a href='/ueber'>Über diese Box</a></p>";
   seite += "<form action='/nachricht' method='post'><input name='text' maxlength='40'><button>Senden</button></form>";
+  seite += "</body></html>";
+  server.send(200, "text/html", seite);
+}
+void sendeUeber() {
+  String seite = "<!DOCTYPE html><html><head>";
+  seite += "<meta charset='utf-8'>";
+  seite += "<meta name='viewport' content='width=device-width'>";
+  seite += "<title>Über diese Box</title></head><body>";
+  seite += R"(
+    <h1>Über diese Box</h1>
+    <h2>Steckbrief</h2>
+    <p>
+      Das Problem ist, dass in meiner WG zu selten gelüftet wird (Zumindest von den Mitbewohnern). Dadurch wird die Luft stickig und man kann sich dadurch schlecht konzentrieren.
+
+Wenn man jedoch öfters lüften würde, dann würden alle Mitbewohner von einem besseren Raumklima profitieren. 
+
+Die Box würde regelmäßig den CO2-Gehalt messen und einen automatischen Lüftungsalarm abgeben. Der Unterschied zur Kaufhaus-Wetterstation ist, dass sie individuell anpassbar und erweiterbar ist.
+    </p>
+    <h2>Ziele</h2>
+    <ul>
+      <li>Temperatur, Luftfeuchte &amp; Luftdruck regelmäßig messen und anzeigen</li>
+      <li>Werte über das WLAN auf einer eigenen Webseite abrufbar machen</li>
+      <li>Optische Warnung über die eingebaute RGB-LED, sobald gelüftet werden soll</li>
+      <li>CO2-Gehalt / verbrauchte Raumluft direkt messen (mit zusätzlichem CO2-Sensor)</li>
+      <li>Akustischer Alarm bei schlechter Luft (damit man nicht aufs Display schauen muss)</li>
+    </ul>
+    <p><a href='/'>Zurück zu den Messwerten</a></p>
+  )";
   seite += "</body></html>";
   server.send(200, "text/html", seite);
 }
@@ -188,6 +216,7 @@ void setup() {
   server.on("/weiter", schalteWeiter);
   server.on("/start", schalteStart);
   server.on("/nachricht", HTTP_POST, nimmNachricht);
+  server.on("/ueber", sendeUeber);
   server.begin();
 
   messen();
